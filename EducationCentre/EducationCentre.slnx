@@ -1,0 +1,100 @@
+<Solution>
+  <Folder Name="/EducationCentre/" />
+  <Folder Name="/EducationCentre/src/" />
+  <Folder Name="/EducationCentre/src/Shared/">
+    <Project Path="src/Shared/EducationCentre.Shared.Messaging/EducationCentre.Shared.Messaging.csproj" />
+    <Project Path="src/Shared/EducationCentre.Shared.Persistence/EducationCentre.Shared.Persistence.csproj" />
+    <Project Path="src/Shared/EducationCentre.Shared.Kernel/EducationCentre.Shared.Kernel.csproj" />
+    <Project Path="src/Shared/EducationCentre.Shared.Storage/EducationCentre.Shared.Storage.csproj" />
+    <Project Path="src/Shared/EducationCentre.Shared.Workflow/EducationCentre.Shared.Workflow.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Host/">
+    <Project Path="src/Host/EducationCentre.Api/EducationCentre.Api.csproj" />
+    <Project Path="src/Host/EducationCentre.Workers/EducationCentre.Workers.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/" />
+  <Folder Name="/EducationCentre/src/Modules/Platform/">
+    <Project Path="src/Modules/Platform/Platform.Api/Platform.Api.csproj" />
+    <Project Path="src/Modules/Platform/Platform.Application/Platform.Application.csproj" />
+    <Project Path="src/Modules/Platform/Platform.Contracts/Platform.Contracts.csproj" />
+    <Project Path="src/Modules/Platform/Platform.Domain/Platform.Domain.csproj" />
+    <Project Path="src/Modules/Platform/Platform.Infrastructure/Platform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Identity.Api/Identity.Api.csproj" />
+    <Project Path="src/Modules/Identity/Identity.Application/Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/Identity.Contracts/Identity.Contracts.csproj" />
+    <Project Path="src/Modules/Identity/Identity.Domain/Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/Identity.Infrastructure/Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Academic/">
+    <Project Path="src/Modules/Academic/Academic.Api/Academic.Api.csproj" />
+    <Project Path="src/Modules/Academic/Academic.Application/Academic.Application.csproj" />
+    <Project Path="src/Modules/Academic/Academic.Contracts/Academic.Contracts.csproj" />
+    <Project Path="src/Modules/Academic/Academic.Domain/Academic.Domain.csproj" />
+    <Project Path="src/Modules/Academic/Academic.Infrastructure/Academic.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Attendance/">
+    <Project Path="src/Modules/Attendance/Attendance.Api/Attendance.Api.csproj" />
+    <Project Path="src/Modules/Attendance/Attendance.Application/Attendance.Application.csproj" />
+    <Project Path="src/Modules/Attendance/Attendance.Contracts/Attendance.Contracts.csproj" />
+    <Project Path="src/Modules/Attendance/Attendance.Domain/Attendance.Domain.csproj" />
+    <Project Path="src/Modules/Attendance/Attendance.Infrastructure/Attendance.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Examination/">
+    <Project Path="src/Modules/Examination/Examination.Api/Examination.Api.csproj" />
+    <Project Path="src/Modules/Examination/Examination.Application/Examination.Application.csproj" />
+    <Project Path="src/Modules/Examination/Examination.Contracts/Examination.Contracts.csproj" />
+    <Project Path="src/Modules/Examination/Examination.Domain/Examination.Domain.csproj" />
+    <Project Path="src/Modules/Examination/Examination.Infrastructure/Examination.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Discussion/">
+    <Project Path="src/Modules/Discussion/Discussion.Api/Discussion.Api.csproj" />
+    <Project Path="src/Modules/Discussion/Discussion.Application/Discussion.Application.csproj" />
+    <Project Path="src/Modules/Discussion/Discussion.Contracts/Discussion.Contracts.csproj" />
+    <Project Path="src/Modules/Discussion/Discussion.Domain/Discussion.Domain.csproj" />
+    <Project Path="src/Modules/Discussion/Discussion.Infrastructure/Discussion.Infrastructure.csproj" />
+    <Project Path="src/Modules/Discussion/Discussion.Realtime/Discussion.Realtime.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Notification/">
+    <Project Path="src/Modules/Notification/Notification.Api/Notification.Api.csproj" />
+    <Project Path="src/Modules/Notification/Notification.Application/Notification.Application.csproj" />
+    <Project Path="src/Modules/Notification/Notification.Contracts/Notification.Contracts.csproj" />
+    <Project Path="src/Modules/Notification/Notification.Domain/Notification.Domain.csproj" />
+    <Project Path="src/Modules/Notification/Notification.Infrastructure/Notification.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Audit/">
+    <Project Path="src/Modules/Audit/Audit.Api/Audit.Api.csproj" />
+    <Project Path="src/Modules/Audit/Audit.Application/Audit.Application.csproj" />
+    <Project Path="src/Modules/Audit/Audit.Contracts/Audit.Contracts.csproj" />
+    <Project Path="src/Modules/Audit/Audit.Domain/Audit.Domain.csproj" />
+    <Project Path="src/Modules/Audit/Audit.Infrastructure/Audit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Content/">
+    <Project Path="src/Modules/Content/Content.Api/Content.Api.csproj" />
+    <Project Path="src/Modules/Content/Content.Application/Content.Application.csproj" />
+    <Project Path="src/Modules/Content/Content.Contracts/Content.Contracts.csproj" />
+    <Project Path="src/Modules/Content/Content.Domain/Content.Domain.csproj" />
+    <Project Path="src/Modules/Content/Content.Infrastructure/Content.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/src/Modules/Learning/">
+    <Project Path="src/Modules/Learning/Learning.Api/Learning.Api.csproj" />
+    <Project Path="src/Modules/Learning/Learning.Application/Learning.Application.csproj" />
+    <Project Path="src/Modules/Learning/Learning.Contracts/Learning.Contracts.csproj" />
+    <Project Path="src/Modules/Learning/Learning.Domain/Learning.Domain.csproj" />
+    <Project Path="src/Modules/Learning/Learning.Infrastructure/Learning.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/EducationCentre/tests/">
+    <Project Path="tests/Academic.Tests/Academic.Tests.csproj" />
+    <Project Path="tests/Architecture.Tests/Architecture.Tests.csproj" />
+    <Project Path="tests/Attendance.Tests/Attendance.Tests.csproj" />
+    <Project Path="tests/Audit.Tests/Audit.Tests.csproj" />
+    <Project Path="tests/Content.Tests/Content.Tests.csproj" />
+    <Project Path="tests/Discussion.Tests/Discussion.Tests.csproj" />
+    <Project Path="tests/Examination.Tests/Examination.Tests.csproj" />
+    <Project Path="tests/Identity.Tests/Identity.Tests.csproj" />
+    <Project Path="tests/Learning.Tests/Learning.Tests.csproj" />
+    <Project Path="tests/Notification.Tests/Notification.Tests.csproj" />
+    <Project Path="tests/Platform.Tests/Platform.Tests.csproj" />
+  </Folder>
+</Solution>

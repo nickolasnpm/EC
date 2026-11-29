@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.18.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Platform\Platform.Api\Platform.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\Identity.Api\Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Academic\Academic.Api\Academic.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Attendance\Attendance.Api\Attendance.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Examination\Examination.Api\Examination.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Discussion\Discussion.Api\Discussion.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Notification\Notification.Api\Notification.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Audit\Audit.Api\Audit.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Content\Content.Api\Content.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Learning\Learning.Api\Learning.Api.csproj" />
+    <ProjectReference Include="..\EducationCentre.Workers\EducationCentre.Workers.csproj" />
+  </ItemGroup>
+
+</Project>

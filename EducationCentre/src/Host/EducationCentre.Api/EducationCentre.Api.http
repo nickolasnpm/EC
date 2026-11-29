@@ -1,0 +1,6 @@
+@EducationCentre_Api_HostAddress = http://localhost:5042
+
+GET {{EducationCentre_Api_HostAddress}}/health
+Accept: application/json
+
+###
