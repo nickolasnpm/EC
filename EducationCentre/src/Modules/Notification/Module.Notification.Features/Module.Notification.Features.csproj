@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Module.Notification.Domain\Module.Notification.Domain.csproj" />
+    <ProjectReference Include="..\Module.Notification.Contracts\Module.Notification.Contracts.csproj" />
+    <ProjectReference Include="..\Module.Notification.Infrastructure\Module.Notification.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Messaging\Shared.Messaging.Abstractions\Shared.Messaging.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Storage\Shared.Storage.Abstractions\Shared.Storage.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Workflow\Shared.Workflow.Abstractions\Shared.Workflow.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

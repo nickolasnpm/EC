@@ -12,17 +12,20 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Modules\Platform\Platform.Api\Platform.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Identity\Identity.Api\Identity.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Academic\Academic.Api\Academic.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Attendance\Attendance.Api\Attendance.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Examination\Examination.Api\Examination.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Discussion\Discussion.Api\Discussion.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Notification\Notification.Api\Notification.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Audit\Audit.Api\Audit.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Content\Content.Api\Content.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Learning\Learning.Api\Learning.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Platform\Module.Platform.Api\Module.Platform.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\Module.Identity.Api\Module.Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Academic\Module.Academic.Api\Module.Academic.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Attendance\Module.Attendance.Features\Module.Attendance.Features.csproj" />
+    <ProjectReference Include="..\..\Modules\Examination\Module.Examination.Api\Module.Examination.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Discussion\Module.Discussion.Features\Module.Discussion.Features.csproj" />
+    <ProjectReference Include="..\..\Modules\Notification\Module.Notification.Features\Module.Notification.Features.csproj" />
+    <ProjectReference Include="..\..\Modules\Audit\Module.Audit.Features\Module.Audit.Features.csproj" />
+    <ProjectReference Include="..\..\Modules\Content\Module.Content.Api\Module.Content.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Learning\Module.Learning.Api\Module.Learning.Api.csproj" />
     <ProjectReference Include="..\EducationCentre.Workers\EducationCentre.Workers.csproj" />
+    <ProjectReference Include="..\..\Shared\Messaging\Shared.Messaging.Implementations\Shared.Messaging.Implementations.csproj" />
+    <ProjectReference Include="..\..\Shared\Storage\Shared.Storage.Implementations\Shared.Storage.Implementations.csproj" />
+    <ProjectReference Include="..\..\Shared\Workflow\Shared.Workflow.Implementations\Shared.Workflow.Implementations.csproj" />
   </ItemGroup>
 
 </Project>
