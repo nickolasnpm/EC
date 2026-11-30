@@ -32,3 +32,7 @@ Each app builds from its own folder, so they can be deployed independently:
 - React: `npm run build` in `FrontendReact/`
 
 Each folder has its own `.gitignore`. Self-hosted infrastructure (PostgreSQL, RabbitMQ, Kafka, Elasticsearch, object storage) is defined in `EducationCentre/infra/docker-compose.yml`.
+
+## Decisions
+
+Architecture Decision Records live in [ADR/](./ADR): why each tool, pattern, query method and index was chosen.

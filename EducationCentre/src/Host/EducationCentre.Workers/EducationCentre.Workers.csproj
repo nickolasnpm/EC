@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\EducationCentre.Shared.Messaging\EducationCentre.Shared.Messaging.csproj" />
+    <ProjectReference Include="..\..\Shared\Messaging\Shared.Messaging.Implementations\Shared.Messaging.Implementations.csproj" />
   </ItemGroup>
 
   <ItemGroup>
