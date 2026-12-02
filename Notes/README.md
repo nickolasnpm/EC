@@ -1,10 +1,10 @@
-# Decision Notes
+# Technical Notes
 
-My personal notes on the decisions I make while building EducationCentre: what I chose, what I didn't, and why.
+My technical notes on concepts I've learned while building EducationCentre, explained with real examples from the code. Decisions and their justifications are recorded in the Azure Boards work items.
 
 | Folder | What goes here |
 |---|---|
-| [architecture/](./architecture) | System shape, module boundaries, how modules talk |
+| [architecture/](./architecture) | Architecture concepts (this project's own architecture is in [Docs/](../Docs)) |
 | [infrastructure/](./infrastructure) | Tools and services: database, brokers, search, storage |
 | [backend/](./backend) | .NET / ASP.NET Core API |
 | [angular/](./angular) | Angular app |

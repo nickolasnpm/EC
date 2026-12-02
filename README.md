@@ -4,7 +4,7 @@ One repository, three independently deployable apps.
 
 | Folder | What | Dev URL |
 |---|---|---|
-| [EducationCentre/](./EducationCentre) | .NET 10 modular-monolith API (8 modules, Scalar docs at `/scalar/v1`) | http://localhost:5042 |
+| [EducationCentre/](./EducationCentre) | .NET 10 modular-monolith API (10 modules, Scalar docs at `/scalar/v1`) | http://localhost:5042 |
 | [FrontendAngular/](./FrontendAngular) | Angular frontend | http://localhost:4200 |
 | [FrontendReact/](./FrontendReact) | React + Vite frontend | http://localhost:5173 |
 
@@ -33,6 +33,6 @@ Each app builds from its own folder, so they can be deployed independently:
 
 Each folder has its own `.gitignore`. Self-hosted infrastructure (PostgreSQL, RabbitMQ, Kafka, Elasticsearch, object storage) is defined in `EducationCentre/infra/docker-compose.yml`.
 
-## Decisions
+## Notes
 
-Architecture Decision Records live in [ADR/](./ADR): why each tool, pattern, query method and index was chosen.
+Technical notes live in [Notes/](./Notes): concepts explained with real examples from this codebase.
