@@ -1,0 +1,70 @@
+# EducationCentre
+
+Multi-tenant academic management platform: each school is a tenant. One repository with three independently deployable apps:
+
+| Folder | What | Dev URL |
+|---|---|---|
+| `EducationCentre/` | .NET 10 modular-monolith API | http://localhost:5042 (Scalar at `/scalar/v1`) |
+| `FrontendAngular/` | Angular 22 frontend | http://localhost:4200 |
+| `FrontendReact/` | React 19 + Vite frontend | http://localhost:5173 |
+
+Each app has its own `CLAUDE.md` with its rules and commands. Read it before changing code in that app.
+
+## How the apps connect
+
+- The frontends talk to the API over HTTP only. They never share code with the backend or with each other.
+- CORS origins are set in `Cors:AllowedOrigins` in the API's `appsettings*.json`. A new frontend origin must be added there.
+- The two frontends are parallel implementations of the same product. A feature built in one doesn't have to be built in the other in the same change.
+
+## Where requirements come from
+
+There are two levels, and they do different jobs:
+
+| Source | Level | Use it for |
+| --- | --- | --- |
+| `Docs/` | High-level application structure | The guideline for the whole project: which modules exist, how the system is architected (modular monolith, project layout), what endpoints and tables are planned, and who can do what. Every implementation should fit it. |
+| Azure Boards work items | Implementation details | What to build in one task: behaviour, validation, edge cases and acceptance criteria. |
+
+Don't invent implementation details that `Docs/` doesn't cover. Take them from the work item, or ask.
+
+If code and `Docs/` disagree, point out the difference instead of silently following one.
+
+## Azure Boards
+
+Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is a name to fill in.
+
+**Setup:**
+
+- Organisation: `<AZURE_DEVOPS_ORG>` (`https://dev.azure.com/<AZURE_DEVOPS_ORG>`)
+- Project: `<AZURE_DEVOPS_PROJECT>`
+- Team or board: `<AZURE_BOARD_TEAM>`
+- Process template: `<PROCESS_TEMPLATE>`. Work items are `<WORK_ITEM_TYPE>`, broken down into Tasks.
+- Area paths: `<AREA_PATH_ROOT>\<Module>`, one per backend module and frontend, e.g. `<AREA_PATH_ROOT>\Attendance`
+- Access: read work items through `<AZURE_DEVOPS_MCP_SERVER>`.
+
+**Trigger: manual only.**
+
+- Work on a work item only when the developer starts a session and names it (e.g. "work on AB#123").
+- Never pick up work items on your own: no browsing the board for something to do, and no scheduled or event-driven runs.
+- One work item per session unless the developer says otherwise.
+
+**Workflow:**
+
+1. Each task starts from a work item ID the developer gives. If none is given, ask for one before writing code.
+2. Read the work item, including its description, acceptance criteria, child tasks and linked items. Treat the acceptance criteria as the definition of done.
+3. Check that the work item fits `Docs/`. A work item may add detail to `Docs/`. If it contradicts the high-level structure (a different module, module boundary, route, table owner or role), point out the difference instead of picking one.
+4. If the work item is missing details needed to implement it, ask instead of guessing.
+5. When finished, report against each acceptance criterion: met, not met, or not testable yet.
+6. Read work items only. Don't create, edit, comment on or change the state of work items unless asked.
+
+## Working agreements
+
+- Explain the approach and discuss it before making large or structural changes. Small, clearly scoped edits can go ahead.
+- Work in small vertical slices: one module and one feature at a time.
+- Before saying a task is done, run the build and test commands for every app you touched, and report the real output.
+- Don't touch more than one app in a change unless the task needs it (for example, a new endpoint plus the UI that calls it).
+
+## Git
+
+- Since this is just a personal project, use `develop` branch for the work. `main` is the release branch.
+- Never make any commits or push. Let the developer do it by themselves. Developer will create the Pull Request to merge `develop` to `main`.
