@@ -74,7 +74,4 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
   - `feature/<work-item-id>-<short-name>`, e.g. `feature/AB123-keycloak-docs`: one per work item, created from `develop`.
 - Work happens on a feature branch. If the session isn't on one, create it locally from `develop` before changing any files.
 - Never make any commits or push. Let the developer do it. The developer opens the pull requests: feature branch → `develop`, then `develop` → `main`.
-- Merge rules:
-  - Feature branch → `develop`: squash merge is allowed.
-  - `develop` → `main`: merge commit or fast-forward only, never squash. `prod` deploys the image built from the `develop` commit, and a squash creates a commit no image was built from.
-  - Nothing is committed directly to `main`. A hotfix goes through a feature branch and `develop` like any other change.
+- Merge rules: Always use `rebase and merge`.
