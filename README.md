@@ -1,6 +1,6 @@
 # EducationCentre
 
-One repository, three independently deployable apps.
+One repository, three independently deployable apps. For my personal learning purpose, I develop two frontend app using mostly used Javascript frameworks. Both will have the same design, feature, and flow.
 
 | Folder | What | Dev URL |
 |---|---|---|
