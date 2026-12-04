@@ -13,8 +13,10 @@ Each app has its own `CLAUDE.md` with its rules and commands. Read it before cha
 ## How the apps connect
 
 - The frontends talk to the API over HTTP only. They never share code with the backend or with each other.
+  The one exception is sign-in: the frontends redirect to Keycloak (OIDC Authorization Code + PKCE) and send the resulting token to the API.
+- Keycloak's redirect URIs and web origins must list each frontend origin, the same way `Cors:AllowedOrigins` does.
 - CORS origins are set in `Cors:AllowedOrigins` in the API's `appsettings*.json`. A new frontend origin must be added there.
-- The two frontends are parallel implementations of the same product. A feature built in one doesn't have to be built in the other in the same change.
+- The two frontends are parallel implementations of the same product. A feature built in one has to be built in the other in the same change.
 
 ## Where requirements come from
 
@@ -66,5 +68,13 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
 
 ## Git
 
-- Since this is just a personal project, use `develop` branch for the work. `main` is the release branch.
-- Never make any commits or push. Let the developer do it by themselves. Developer will create the Pull Request to merge `develop` to `main`.
+- Three kinds of branch:
+  - `main`: production. Deployed to `prod`.
+  - `develop`: integration. Deployed to `dev`.
+  - `feature/<work-item-id>-<short-name>`, e.g. `feature/AB123-keycloak-docs`: one per work item, created from `develop`.
+- Work happens on a feature branch. If the session isn't on one, create it locally from `develop` before changing any files.
+- Never make any commits or push. Let the developer do it. The developer opens the pull requests: feature branch → `develop`, then `develop` → `main`.
+- Merge rules:
+  - Feature branch → `develop`: squash merge is allowed.
+  - `develop` → `main`: merge commit or fast-forward only, never squash. `prod` deploys the image built from the `develop` commit, and a squash creates a commit no image was built from.
+  - Nothing is committed directly to `main`. A hotfix goes through a feature branch and `develop` like any other change.
