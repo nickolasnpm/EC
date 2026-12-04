@@ -38,17 +38,20 @@ infra/       docker-compose.yml, migrations/
 
 Each module uses one of three internal styles. Follow the module's own style and never mix styles inside a module.
 
-| Style | Modules | Projects |
-|---|---|---|
-| DDD | Examination, Academic | Api, Application, Domain, Infrastructure, Contracts |
-| Clean Architecture | Identity, Learning, Content, Platform | Api, Application, Domain, Infrastructure, Contracts |
-| Vertical Slice | Attendance, Discussion, Notification, Audit | Features, Domain, Infrastructure, Contracts |
+| Style | Modules | Projects | Endpoints |
+|---|---|---|---|
+| DDD | Examination, Academic | Api, Application, Domain, Infrastructure, Contracts | Controllers |
+| Clean Architecture | Identity, Learning, Content, Platform | Api, Application, Domain, Infrastructure, Contracts | Controllers |
+| Vertical Slice | Attendance, Discussion, Notification, Audit | Features, Domain, Infrastructure, Contracts | Minimal API |
 
 - **DDD:** rich aggregates, value objects and domain events in Domain. Business rules live in the domain model, not in handlers.
 - **Clean Architecture:** use cases in Application. Domain stays simple.
 - **Vertical Slice:** one folder per feature in Features, holding the endpoint, request, handler and response together.
 
 Endpoints go in `Module.<Name>.Api` (DDD and Clean) or `Module.<Name>.Features` (Vertical Slice). The Host references only those projects.
+
+- **DDD and Clean:** use controllers (`ControllerBase` with `[ApiController]`) in `Module.<Name>.Api`. Don't use minimal APIs in these modules.
+- **Vertical Slice:** use minimal API endpoints (`MapGet`, `MapPost`, …), each in its own feature folder in `Module.<Name>.Features`. Don't use controllers in these modules.
 
 ## Boundary rules (never break these)
 
