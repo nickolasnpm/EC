@@ -23,7 +23,7 @@ There are two levels, and they do different jobs:
 | Source | Level | Use it for |
 | --- | --- | --- |
 | `Docs/` | High-level application structure | The guideline for the whole project: which modules exist, how the system is architected (modular monolith, project layout), what endpoints and tables are planned, and who can do what. Every implementation should fit it. |
-| Azure Boards work items | Implementation details | What to build in one task: behaviour, validation, edge cases and acceptance criteria. |
+| Azure Boards work items | Implementation details | What to build in one task: behaviour, validation, edge cases and acceptance criteria. Also includes decision making, potential impact, blocker (if any), and implementation plan |
 
 Don't invent implementation details that `Docs/` doesn't cover. Take them from the work item, or ask.
 
@@ -59,8 +59,8 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
 
 ## Working agreements
 
-- Explain the approach and discuss it before making large or structural changes. Small, clearly scoped edits can go ahead.
-- Work in small vertical slices: one module and one feature at a time.
+- Explain what you understand about the given task. Identify any decision to be made, impact or blocker that might be missed in the task.
+- If you have a different implementation plan, discuss it with the developer. Always wait for their verification before proceed with the code change.
 - Before saying a task is done, run the build and test commands for every app you touched, and report the real output.
 - Don't touch more than one app in a change unless the task needs it (for example, a new endpoint plus the UI that calls it).
 
