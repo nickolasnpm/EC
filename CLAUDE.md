@@ -74,4 +74,4 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
   - `feature/<work-item-id>-<short-name>`, e.g. `feature/AB123-keycloak-docs`: one per work item, created from `develop`.
 - Work happens on a feature branch. If the session isn't on one, create it locally from `develop` before changing any files.
 - Never make any commits or push. Let the developer do it. The developer opens the pull requests: feature branch → `develop`, then `develop` → `main`.
-- Merge rules: history is linear, with no merge commits. Use `rebase and merge` for feature branch → `develop`, and fast-forward only for `develop` → `main`. Never use the merge button for `develop` → `main`: the developer fast-forwards `main` from the terminal, because `prod` deploys the image tagged with the `develop` commit SHA and a rebase or squash would create new SHAs. See `Docs/6. DevOps.md`.
+- Merge rules: history is linear, with no merge commits. Use `rebase and merge` for feature branch → `develop`, and fast-forward only for `develop` → `main`.
