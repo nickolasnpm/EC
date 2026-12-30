@@ -64,6 +64,14 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
 - Explain what you understand about the given task. Identify any decision to be made, impact or blocker that might be missed in the task.
 - If you have a different implementation plan, discuss it with the developer. Always wait for their verification before proceed with the code change.
 - Before saying a task is done, run the build and test commands for every app you touched, and report the real output.
+- After any change, also run the request flow before saying a task is done. Build and tests passing isn't enough, because they miss runtime errors (DI wiring, configuration, routing, CORS, serialization) and regressions in endpoints that already worked:
+  1. Start what the change touches: `docker compose -f EducationCentre/infra/docker-compose.yml up -d` if the API needs its dependencies, then the API, then each frontend you changed.
+  2. Send every request in `EducationCentre/src/Host/EducationCentre.Api/EducationCentre.Api.http`, not only the ones for your change. Each must return the expected status code and response shape.
+  3. Check the API's console output for exceptions or error logs during those requests.
+  4. For a frontend change, open the affected page and confirm its API calls succeed, with no CORS or console errors.
+  5. Stop every process you started.
+  6. Report each request with its real status code. If any step can't run (a dependency is down, no token), say so, and don't report the task as done.
+- Every new endpoint adds at least one request (its success case) to `EducationCentre.Api.http`, so the request flow grows into a regression check.
 - Don't touch more than one app in a change unless the task needs it (for example, a new endpoint plus the UI that calls it).
 
 ## Git

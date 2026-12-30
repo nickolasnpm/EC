@@ -79,7 +79,7 @@ Don't add references through `Directory.Build.props`. Each project references on
 
 ## Adding things
 
-- **New endpoint:** take the route, method and allowed roles from `Docs/1. API Endpoints.md`, and enforce those roles. Take the behaviour, validation and acceptance criteria from the work item.
+- **New endpoint:** take the route, method and allowed roles from `Docs/1. API Endpoints.md`, and enforce those roles. Take the behaviour, validation and acceptance criteria from the work item. Add its success-case request to `src/Host/EducationCentre.Api/EducationCentre.Api.http` and run the request flow described in the root `CLAUDE.md`.
 - **New table:** `Docs/2. Basic DB Design.md` decides which module owns it, so put it in that module's schema. Take the exact columns and constraints from the work item.
 - **New test project or module:** add it to `EducationCentre.slnx`.
 - **Tests:** domain rules get unit tests in `tests/Unit/<Module>.UnitTests`. Endpoints and persistence get integration tests in `tests/Integration/<Module>.IntegrationTests`. A new cross-module rule gets an assertion in `Architecture.Tests`.
