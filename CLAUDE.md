@@ -33,26 +33,44 @@ If code and `Docs/` disagree, point out the difference instead of silently follo
 
 ## Azure Boards
 
-Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is a name to fill in.
+Implementation details live in Azure Boards work items.
 
 **Setup:**
 
-- Organisation: `<AZURE_DEVOPS_ORG>` (`https://dev.azure.com/<AZURE_DEVOPS_ORG>`)
-- Project: `<AZURE_DEVOPS_PROJECT>`
-- Team or board: `<AZURE_BOARD_TEAM>`
-- Process template: `<PROCESS_TEMPLATE>`. Work items are `<WORK_ITEM_TYPE>`, broken down into Tasks.
-- Area paths: `<AREA_PATH_ROOT>\<Module>`, one per backend module and frontend, e.g. `<AREA_PATH_ROOT>\Attendance`
-- Access: read work items through `<AZURE_DEVOPS_MCP_SERVER>`.
+- Organisation: `nickolasnpmdev2` (`https://dev.azure.com/nickolasnpmdev2`)
+- Project: `School Management Portal`
+- Team or board: `School Management Portal Team`
+- Process template: Agile. The hierarchy is Epic → Feature → User Story → Task or Bug.
+  - User Story: the work item to implement. It holds the description, acceptance criteria, decisions, impact, blockers and implementation plan. "Work item ID" means the User Story's ID.
+  - Task: only tracks progress. If the developer gives a Task ID, find its parent User Story and confirm it with them before starting.
+  - Bug: fix it under its parent User Story's ID and branch until that story is merged. If the story is already merged, use the Bug's own ID and branch.
+- Area paths: `School Management Portal\<Module>`, one per backend module and frontend, e.g. `School Management Portal\Attendance`
+- Access: read work items through the `azure-devops` MCP server, configured in `.mcp.json`. Each developer uses their own token (setup guide: `.claude/README.md`). If the server isn't connected, say so instead of guessing the work item's content.
 
 **Trigger: manual only.**
 
-- Work on a work item only when the developer starts a session and names it (e.g. "work on AB#123").
+- Work on a work item only when the developer starts a session and names it (e.g. "work on 123").
 - Never pick up work items on your own: no browsing the board for something to do, and no scheduled or event-driven runs.
 - One work item per session unless the developer says otherwise.
 
+**Checks before starting work:**
+
+Run these after reading the work item and before creating a branch or changing any file. Read the current values from Azure Boards every time.
+
+1. Assignment: the User Story must be assigned to the account that owns the developer's PAT. For a Task or a Bug under an unmerged story, check the parent story. For a Bug whose story is already merged, check the Bug itself.
+   - Check it with a WIQL query: `SELECT [System.Id] FROM WorkItems WHERE [System.Id] = <id> AND [System.AssignedTo] = @Me`. `@Me` is the PAT's account. The check passes only if the query returns the ID.
+   - Never take the account from the git user, the Claude account or a name that looks similar, and never write a developer's email in the repo.
+2. State:
+   - The User Story must be **Approved**, and at least one of its Tasks must be **In Progress**. Work only on the Tasks that are In Progress.
+   - A Bug must be **In Progress**. If its story isn't merged yet, the story must also be Approved, but its Tasks don't need to be In Progress.
+
+If a check fails or can't run, stop: don't create a branch or change any files. Say who the item is assigned to (or that it's unassigned) and the current states of the story and its Tasks or Bug.
+
+Work items that fail these checks can still be read for context.
+
 **Workflow:**
 
-1. Each task starts from a work item ID the developer gives. If none is given, ask for one before writing code.
+1. Each task starts from a work item ID the developer gives. If none is given, ask for one before writing code. Run the checks above before anything else in this workflow that changes files.
 2. Read the work item, including its description, acceptance criteria, child tasks and linked items. Treat the acceptance criteria as the definition of done.
 3. Check that the work item fits `Docs/`. A work item may add detail to `Docs/`. If it contradicts the high-level structure (a different module, module boundary, route, table owner or role), point out the difference instead of picking one.
 4. If the work item is missing details needed to implement it, ask instead of guessing.
@@ -79,7 +97,7 @@ Implementation details live in Azure Boards work items. Each `<PLACEHOLDER>` is 
 - Three kinds of branch:
   - `main`: production. Deployed to `prod`.
   - `develop`: integration. Deployed to `dev`.
-  - `feature/<work-item-id>-<short-name>`, e.g. `feature/AB123-keycloak-docs`: one per work item, created from `develop`.
+  - `feature/<work-item-id>/<short-name>`, e.g. `feature/123/keycloak-docs`: one per work item, created from `develop`.
 - Work happens on a feature branch. If the session isn't on one, create it locally from `develop` before changing any files.
 - Never make any commits or push. Let the developer do it. The developer opens the pull requests: feature branch → `develop`, then `develop` → `main`.
 - Merge rules: history is linear, with no merge commits. Use `rebase and merge` for feature branch → `develop`, and fast-forward only for `develop` → `main`.

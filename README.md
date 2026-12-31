@@ -23,6 +23,8 @@ cd FrontendAngular && npm install && npm start
 cd FrontendReact && npm install && npm run dev
 ```
 
+To let Claude Code read Azure Boards work items, follow [the setup guide](./.claude/README.md).
+
 ## Deploy separately
 
 Each app builds from its own folder, so they can be deployed independently:

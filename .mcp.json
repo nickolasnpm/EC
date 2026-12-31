@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "azure-devops": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@2.11.1",
+        "nickolasnpmdev2",
+        "--authentication",
+        "pat",
+        "--domains",
+        "core",
+        "work",
+        "work-items"
+      ],
+      "env": {
+        "PERSONAL_ACCESS_TOKEN": "${PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
