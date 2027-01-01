@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,7 +23,6 @@
     <ProjectReference Include="..\..\Modules\Audit\Module.Audit.Features\Module.Audit.Features.csproj" />
     <ProjectReference Include="..\..\Modules\Content\Module.Content.Api\Module.Content.Api.csproj" />
     <ProjectReference Include="..\..\Modules\Learning\Module.Learning.Api\Module.Learning.Api.csproj" />
-    <ProjectReference Include="..\EducationCentre.Workers\EducationCentre.Workers.csproj" />
     <ProjectReference Include="..\..\Shared\Messaging\Shared.Messaging.Implementations\Shared.Messaging.Implementations.csproj" />
     <ProjectReference Include="..\..\Shared\Storage\Shared.Storage.Implementations\Shared.Storage.Implementations.csproj" />
     <ProjectReference Include="..\..\Shared\Workflow\Shared.Workflow.Implementations\Shared.Workflow.Implementations.csproj" />

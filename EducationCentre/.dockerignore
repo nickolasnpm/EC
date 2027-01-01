@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/.vs
+**/.idea
+**/.vscode
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.user
+tests
+*.md

@@ -3,7 +3,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Module.Notification.Domain\Module.Notification.Domain.csproj" />
     <ProjectReference Include="..\..\..\Shared\Persistence\Shared.Persistence\Shared.Persistence.csproj" />
-    <ProjectReference Include="..\..\..\Shared\Kernel\Shared.Kernel\Shared.Kernel.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

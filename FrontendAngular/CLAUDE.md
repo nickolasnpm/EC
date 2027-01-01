@@ -25,8 +25,8 @@ npx prettier --write <files>
 ## Talking to the API
 
 - All HTTP calls go through services in `src/app/core/`, starting with `api.service.ts`. Components never call `HttpClient` directly.
-- The base URL comes from `environment.apiUrl` in `src/environments/`. Never hard-code it.
-- Endpoints and the roles allowed to call them are listed in `../Docs/1. API Endpoints.md`. Match request and response shapes to the backend's Contracts DTOs.
+- The base URL comes from `public/config.json`, which `RuntimeConfigService` loads at startup. Never hard-code it. Each environment supplies its own `config.json`. It is public, so never put a secret in it.
+- Endpoints and the roles allowed to call them are listed in `../Docs/2. API Endpoints.md`. Match request and response shapes to the backend's Contracts DTOs.
 
 ## Structure (as it grows)
 

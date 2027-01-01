@@ -4,7 +4,6 @@
     <ProjectReference Include="..\Module.Examination.Application\Module.Examination.Application.csproj" />
     <ProjectReference Include="..\Module.Examination.Domain\Module.Examination.Domain.csproj" />
     <ProjectReference Include="..\..\..\Shared\Persistence\Shared.Persistence\Shared.Persistence.csproj" />
-    <ProjectReference Include="..\..\..\Shared\Kernel\Shared.Kernel\Shared.Kernel.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

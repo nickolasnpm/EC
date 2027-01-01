@@ -1,6 +1,6 @@
 # Connect Claude Code to Azure Boards
 
-[`.mcp.json`](../.mcp.json) configures the `azure-devops` MCP server, which lets Claude Code read work items. The configuration is shared, but each developer uses their own personal access token (PAT). Never commit a token.
+[`.mcp.json`](../../.mcp.json) configures the `azure-devops` MCP server, which lets Claude Code read work items. The configuration is shared, but each developer uses their own personal access token (PAT). Never commit a token.
 
 You need Node.js 20 or later as your default `node`, and access to the `School Management Portal` project in the `nickolasnpmdev2` organisation.
 

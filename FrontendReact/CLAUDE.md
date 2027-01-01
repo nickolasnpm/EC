@@ -22,8 +22,8 @@ There is no test runner yet. When tests are needed, add Vitest and a `test` scri
 ## Talking to the API
 
 - All HTTP calls go through `src/api.ts`, or `src/api/` once it grows. Components never call `fetch` directly.
-- The base URL is `import.meta.env.VITE_API_URL` (set in `.env.development`). Never hard-code it.
-- Endpoints and the roles allowed to call them are listed in `../Docs/1. API Endpoints.md`. Match request and response types to the backend's Contracts DTOs.
+- The base URL comes from `public/config.json`, which `src/config.ts` loads at startup. Never hard-code it. Each environment supplies its own `config.json`. It is public, so never put a secret in it.
+- Endpoints and the roles allowed to call them are listed in `../Docs/2. API Endpoints.md`. Match request and response types to the backend's Contracts DTOs.
 
 ## Structure (as it grows)
 

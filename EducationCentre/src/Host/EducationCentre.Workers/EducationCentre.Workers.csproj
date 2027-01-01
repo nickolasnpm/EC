@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Messaging\Shared.Messaging.Implementations\Shared.Messaging.Implementations.csproj" />

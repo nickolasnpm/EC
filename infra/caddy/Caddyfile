@@ -1,0 +1,28 @@
+# Local full stack only: plain HTTP on the same ports as running each app directly.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+(spa) {
+	encode
+	# Settings can change without a new build, so browsers must not keep an old copy.
+	header /config.json Cache-Control no-store
+	try_files {path} /index.html
+	file_server
+}
+
+:4200 {
+	root * /srv/angular
+	import spa
+}
+
+:5173 {
+	root * /srv/react
+	import spa
+}
+
+:5042 {
+	reverse_proxy api:8080
+}
