@@ -26,21 +26,21 @@
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/" />
   <Folder Name="/EducationCentre/src/Modules/Platform/">
-    <Project Path="src/Modules/Platform/Module.Platform.Api/Module.Platform.Api.csproj" />
+    <Project Path="src/Modules/Platform/Module.Platform.Presentation/Module.Platform.Presentation.csproj" />
     <Project Path="src/Modules/Platform/Module.Platform.Application/Module.Platform.Application.csproj" />
     <Project Path="src/Modules/Platform/Module.Platform.Contracts/Module.Platform.Contracts.csproj" />
     <Project Path="src/Modules/Platform/Module.Platform.Domain/Module.Platform.Domain.csproj" />
     <Project Path="src/Modules/Platform/Module.Platform.Infrastructure/Module.Platform.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/Identity/">
-    <Project Path="src/Modules/Identity/Module.Identity.Api/Module.Identity.Api.csproj" />
+    <Project Path="src/Modules/Identity/Module.Identity.Presentation/Module.Identity.Presentation.csproj" />
     <Project Path="src/Modules/Identity/Module.Identity.Application/Module.Identity.Application.csproj" />
     <Project Path="src/Modules/Identity/Module.Identity.Contracts/Module.Identity.Contracts.csproj" />
     <Project Path="src/Modules/Identity/Module.Identity.Domain/Module.Identity.Domain.csproj" />
     <Project Path="src/Modules/Identity/Module.Identity.Infrastructure/Module.Identity.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/Academic/">
-    <Project Path="src/Modules/Academic/Module.Academic.Api/Module.Academic.Api.csproj" />
+    <Project Path="src/Modules/Academic/Module.Academic.Presentation/Module.Academic.Presentation.csproj" />
     <Project Path="src/Modules/Academic/Module.Academic.Application/Module.Academic.Application.csproj" />
     <Project Path="src/Modules/Academic/Module.Academic.Contracts/Module.Academic.Contracts.csproj" />
     <Project Path="src/Modules/Academic/Module.Academic.Domain/Module.Academic.Domain.csproj" />
@@ -53,7 +53,7 @@
     <Project Path="src/Modules/Attendance/Module.Attendance.Infrastructure/Module.Attendance.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/Examination/">
-    <Project Path="src/Modules/Examination/Module.Examination.Api/Module.Examination.Api.csproj" />
+    <Project Path="src/Modules/Examination/Module.Examination.Presentation/Module.Examination.Presentation.csproj" />
     <Project Path="src/Modules/Examination/Module.Examination.Application/Module.Examination.Application.csproj" />
     <Project Path="src/Modules/Examination/Module.Examination.Contracts/Module.Examination.Contracts.csproj" />
     <Project Path="src/Modules/Examination/Module.Examination.Domain/Module.Examination.Domain.csproj" />
@@ -78,14 +78,14 @@
     <Project Path="src/Modules/Audit/Module.Audit.Infrastructure/Module.Audit.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/Content/">
-    <Project Path="src/Modules/Content/Module.Content.Api/Module.Content.Api.csproj" />
+    <Project Path="src/Modules/Content/Module.Content.Presentation/Module.Content.Presentation.csproj" />
     <Project Path="src/Modules/Content/Module.Content.Application/Module.Content.Application.csproj" />
     <Project Path="src/Modules/Content/Module.Content.Contracts/Module.Content.Contracts.csproj" />
     <Project Path="src/Modules/Content/Module.Content.Domain/Module.Content.Domain.csproj" />
     <Project Path="src/Modules/Content/Module.Content.Infrastructure/Module.Content.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/EducationCentre/src/Modules/Learning/">
-    <Project Path="src/Modules/Learning/Module.Learning.Api/Module.Learning.Api.csproj" />
+    <Project Path="src/Modules/Learning/Module.Learning.Presentation/Module.Learning.Presentation.csproj" />
     <Project Path="src/Modules/Learning/Module.Learning.Application/Module.Learning.Application.csproj" />
     <Project Path="src/Modules/Learning/Module.Learning.Contracts/Module.Learning.Contracts.csproj" />
     <Project Path="src/Modules/Learning/Module.Learning.Domain/Module.Learning.Domain.csproj" />

@@ -39,26 +39,28 @@ Each module uses one of three internal styles. Follow the module's own style and
 
 | Style | Modules | Projects | Endpoints |
 |---|---|---|---|
-| DDD | Examination, Academic | Api, Application, Domain, Infrastructure, Contracts | Controllers |
-| Clean Architecture | Identity, Learning, Content, Platform | Api, Application, Domain, Infrastructure, Contracts | Controllers |
+| DDD | Examination, Academic | Presentation, Application, Domain, Infrastructure, Contracts | Controllers |
+| Clean Architecture | Identity, Learning, Content, Platform | Presentation, Application, Domain, Infrastructure, Contracts | Controllers |
 | Vertical Slice | Attendance, Discussion, Notification, Audit | Features, Domain, Infrastructure, Contracts | Minimal API |
 
 - **DDD:** rich aggregates, value objects and domain events in Domain. Business rules live in the domain model, not in handlers.
 - **Clean Architecture:** use cases in Application. Domain stays simple.
 - **Vertical Slice:** one folder per feature in Features, holding the endpoint, request, handler and response together.
 
-Endpoints go in `Module.<Name>.Api` (DDD and Clean) or `Module.<Name>.Features` (Vertical Slice). The Host references only those projects.
+Endpoints go in `Module.<Name>.Presentation` (DDD and Clean) or `Module.<Name>.Features` (Vertical Slice).
 
-- **DDD and Clean:** use controllers (`ControllerBase` with `[ApiController]`) in `Module.<Name>.Api`. Don't use minimal APIs in these modules.
+The API host references those projects. For DDD and Clean modules it also references `Module.<Name>.Infrastructure`, only to register the module's services in dependency injection. Never use a module's `DbContext`, repositories or other Infrastructure types in the Host. Vertical Slice modules need no extra reference, because Features already references Infrastructure.
+
+- **DDD and Clean:** use controllers (`ControllerBase` with `[ApiController]`) in `Module.<Name>.Presentation`. Don't use minimal APIs in these modules.
 - **Vertical Slice:** use minimal API endpoints (`MapGet`, `MapPost`, …), each in its own feature folder in `Module.<Name>.Features`. Don't use controllers in these modules.
 
 ## Boundary rules (never break these)
 
-1. **Modules talk only through `Contracts`.** A module may reference another module's `Module.<Other>.Contracts` project and nothing else from that module. Never reference another module's Domain, Application, Features, Infrastructure or Api.
+1. **Modules talk only through `Contracts`.** A module may reference another module's `Module.<Other>.Contracts` project and nothing else from that module. Never reference another module's Domain, Application, Features, Infrastructure or Presentation.
 2. **Contracts hold interfaces, DTOs and integration events only.** No logic and no EF entities.
 3. **Each module owns its data.** Each module has its own PostgreSQL schema (`identity`, `academic`, …) and its own `DbContext`. Never query, join or add a foreign key to another module's tables. To refer to something another module owns, store only its ID (e.g. `StudentId`). If you need more than the ID, ask through that module's contract or keep a read copy updated from its events.
 4. **Everything is tenant-scoped.** Every school-level table has `tenant_id`, and every query must filter by the current tenant. Only Platform data (schools, platform admins) is outside a tenant.
-5. **Keep module internals `internal`.** Only Contracts and the endpoint registration entry point are `public`.
+5. **Keep module internals `internal`.** Only Contracts and the registration entry points (endpoints and dependency injection) are `public`.
 
 If a task seems to need breaking one of these rules, stop and explain why instead of working around it.
 
@@ -67,7 +69,8 @@ If a task seems to need breaking one of these rules, stop and explain why instea
 - Domain → `Shared.Kernel` only.
 - Application or Features → Domain, own Contracts, other modules' Contracts, `Shared.*.Abstractions`.
 - Infrastructure → Application or Domain, `Shared.Persistence`, EF Core.
-- Api → Application.
+- Presentation → Application. Never Infrastructure.
+- API host → Presentation and Infrastructure (DDD and Clean), or Features (Vertical Slice).
 - `Shared.*.Implementations` → referenced only by Host and Workers.
 
 ## Shared

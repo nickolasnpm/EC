@@ -31,12 +31,15 @@ Both frontends talk to the API over HTTP only. CORS origins are configured in `C
 
 ## Run
 
-**Quick start**, from the repository root. Docker must be running:
+**Quick start**, from the `infra` folder. Docker must be running:
 
 ```bash
-./infra/stack.sh up      # start everything and open both frontends in the browser
-./infra/stack.sh down    # stop everything and keep the data
+cd infra
+docker compose --profile full up -d --build    # start everything
+docker compose --profile full down             # stop everything and keep the data
 ```
+
+Then open http://localhost:4200 (Angular) or http://localhost:5173 (React).
 
 There are two ways to run the project. They use the same ports, so stop one before starting the other.
 
@@ -71,26 +74,25 @@ docker compose -f infra/docker-compose.yml up -d
 
 ### Run everything in Docker
 
-Needs only Docker, such as Docker Desktop, with about 8 GB of memory available to it. From the repository root:
+Needs only Docker, such as Docker Desktop, with about 8 GB of memory available to it. From the `infra` folder:
 
 ```bash
-# Build and start everything, remove the images this build replaced, and open both frontends in the browser.
-# Run it again after changing code.
-./infra/stack.sh up
+# Build and start everything. Run it again after changing code.
+docker compose --profile full up -d --build
 
 # See what is running and whether it is healthy
-docker compose -f infra/docker-compose.yml --profile full ps
+docker compose --profile full ps
 
 # Follow the API's logs (Ctrl+C to leave). Use "workers" for the Workers' logs.
-docker compose -f infra/docker-compose.yml --profile full logs -f api
+docker compose --profile full logs -f api
 
 # Stop everything and keep the data
-./infra/stack.sh down
+docker compose --profile full down
 ```
 
-The first start takes a few minutes, because it downloads and builds the images. The script never deletes volumes. To delete all local data as well, run `docker compose -f infra/docker-compose.yml --profile full down -v`.
+The first start takes a few minutes, because it downloads and builds the images. To delete all local data as well, run `docker compose --profile full down -v`.
 
-On Windows, run the script from Git Bash or WSL.
+Optional: `./infra/stack.sh up` and `./infra/stack.sh down`, from the repository root, do the same and also wait until everything is healthy, remove old images and build cache, and open both frontends. On Windows, run the script from Git Bash or WSL.
 
 | Open | URL | Sign in |
 |---|---|---|
